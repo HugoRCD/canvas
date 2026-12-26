@@ -8,6 +8,7 @@
   "readingTime" : "mins to read",
   "share" : "Share article",
   "copy_link" : "Copy link",
+  "article_image_alt" : "Article image for {title}",
   "search_article" : "Search article",
   "blog" : "Blog",
   "unknown_author" : "Unknown author",

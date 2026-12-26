@@ -21,7 +21,7 @@ const stack = await queryCollection('stack').first()
       <AboutProfilePicture />
       <div class="relative flex flex-col gap-3 sm:ml-4">
         <h3 class="text-lg">
-          Intro
+          {{ $t("global.intro") }}
         </h3>
         <div class="flex flex-col gap-4 text-primary">
           <slot

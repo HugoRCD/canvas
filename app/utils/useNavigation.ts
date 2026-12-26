@@ -25,6 +25,11 @@ export function getNavigation(where: Where): Record<string, Navigation> | [] {
           to: '/writing',
           icon: 'lucide:library',
         },
+        hacking: {
+          name: 'Hacking',
+          to: '/hacking',
+          icon: 'lucide:terminal',
+        },
         about: {
           name: 'About',
           to: '/about',

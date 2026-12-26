@@ -6,9 +6,9 @@ const route = useRoute()
 const { locale } = useI18n()
 
 const slug = computed(() => withLeadingSlash(String(route.params.slug)))
-const { data: faq } = await useAsyncData('faq-' + slug.value, async () => {
-  const collection = ('faq_' + locale.value) as keyof Collections
-  return await queryCollection(collection).first() as Collections['faq_en'] | Collections['faq_fr']
+const { data: faq } = await useAsyncData('faq-' + slug.value + '-' + locale.value, async () => {
+  const collection = ('faq_' + locale.value.replace('-', '_')) as keyof Collections
+  return await queryCollection(collection).first() as Collections['faq_en'] | Collections['faq_fr'] | Collections['faq_pt_br']
 }, {
   watch: [locale],
 })

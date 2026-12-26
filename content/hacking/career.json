@@ -1,0 +1,103 @@
+{
+  "slug": "hacking-career",
+  "title": "Hacking Career",
+  "kicker": "02 · Carreiras & Autonomia Técnica",
+  "subtitle": "Caminhos completos de especialização para quem assina arquitetura e responde por produção.",
+  "description": "Formações de longo prazo que combinam arquitetura, operação e liderança técnica em Software Livre. Pensadas para profissionais sêniores e times de TI corporativa ou pública que precisam de autonomia para decidir, implantar e sustentar plataformas críticas sem depender de consultoria externa.",
+  "icon": "lucide:compass",
+  "stats": [
+    { "label": "Carga por caminho", "value": "140–180h" },
+    { "label": "Ritmo", "value": "4–6 meses" },
+    { "label": "Nível", "value": "Sênior / Liderança Técnica" }
+  ],
+  "items": [
+    {
+      "slug": "arquiteto-de-dados-open-source",
+      "category": "hacking-career",
+      "title": "Arquiteto de Dados Open Source",
+      "tagline": "Da estratégia de plataforma ao desenho de domínio: governança, custo, streaming e evolução contínua.",
+      "description": "Caminho de especialização para quem define a arquitetura de dados de organizações inteiras. Abarra modelagem de domínio, contratos de dados, escolha de formatos abertos, malha de governança, custo de infraestrutura e tradução entre requisitos de negócio e decisões técnicas, sempre sobre stacks Open Source.",
+      "level": "Sênior / Arquiteto",
+      "duration": "180h",
+      "pace": "6 meses · 7–8h/semana",
+      "format": "Laboratórios + estudos de caso reais + mentoria de arquitetura",
+      "status": "Em Breve",
+      "stack": ["Apache Iceberg", "Apache Kafka", "Trino", "dbt", "OpenMetadata", "Apache Ranger", "PostgreSQL", "ClickHouse", "MinIO"],
+      "prerequisites": [
+        "5+ anos em engenharia de dados ou arquitetura de sistemas",
+        "Histórico de entrega de plataformas analíticas ou transacionais em produção",
+        "Vivência com decisões de modelo, particionamento e custo em nuvem ou on-premise"
+      ],
+      "outcomes": [
+        "Escrever e defender um documento de arquitetura (ADR) para plataforma de dados Open Source",
+        "Desenhar contratos de dados, lineage e política de acesso alinhados à LGPD",
+        "Avaliar trade-offs de custo, latência e complexidade entre Lakehouse, warehouse e transacional"
+      ],
+      "modules": [
+        { "title": "Arquitetura de plataforma e domínios de dados", "hours": "30h", "summary": "Bounded contexts, contratos, camadas e responsabilidades de time." },
+        { "title": "Formatos abertos e motores de consulta", "hours": "32h", "summary": "Iceberg, Parquet, Trino, ClickHouse e otimização de custo por query." },
+        { "title": "Streaming, CDC e consistência ponta a ponta", "hours": "30h", "summary": "Kafka, Flink, Debezium, idempotência e replays." },
+        { "title": "Governança, qualidade e segurança", "hours": "34h", "summary": "OpenMetadata, Ranger, dbt tests, lineage e classificação LGPD." },
+        { "title": "Liderança técnica: ADRs, revisão e migração", "hours": "30h", "summary": "Como conduzir decisões, avaliar propostas e migrar legado sem parar operação." },
+        { "title": "Projeto de certificação de arquitetura", "hours": "24h", "summary": "Desenho completo de plataforma com defesa técnica e plano de adoção." }
+      ],
+      "demo": {
+        "title": "Desenhando um ADR de Lakehouse sob restrição de custo e LGPD",
+        "duration": "22 min",
+        "summary": "Aula de degustação com análise de requisitos reais, comparação de arquiteturas e construção de um ADR com matriz de trade-offs.",
+        "lab": "Repositório com templates de ADR, mapa de domínio e dataset de exercício.",
+        "repo": "https://github.com/ambientelivre/hackarandu-demo-arquiteto-dados"
+      },
+      "access": {
+        "plans": ["B2C", "B2B", "B2G"],
+        "note": "Pré-lançamento com lista de prioridade; turmas fechadas para equipes de arquitetura e TI público via Kit Inex.",
+        "kitInex": true
+      },
+      "featured": false
+    },
+    {
+      "slug": "engenheiro-cloud-native-zero-trust",
+      "category": "hacking-career",
+      "title": "Engenheiro Cloud Native & Zero Trust",
+      "tagline": "Plataforma, identidade e resiliência como disciplina de engenharia, não como checklist de segurança.",
+      "description": "Especialização para SREs, DevOps e líderes de infraestrutura que precisam sustentar plataformas Kubernetes e híbridas com postura zero trust verificável. Do desenho de identidade federada à automação de resposta a incidentes, com foco em observabilidade, drift e recuperação testada.",
+      "level": "Sênior / SRE / Líder de Plataforma",
+      "duration": "160h",
+      "pace": "5 meses · 8h/semana",
+      "format": "Laboratórios + war games de incidente + revisão de plataforma",
+      "status": "Em Breve",
+      "stack": ["Kubernetes", "OKD", "Keycloak", "OPA", "Cilium", "Istio", "OpenBao", "OpenTofu", "Prometheus", "Grafana", "Loki"],
+      "prerequisites": [
+        "Experiência operando Kubernetes ou plataformas virtuais em produção",
+        "Domínio de redes, TLS, DNS e automação declarativa",
+        "Vivência com on-call e handling de incidentes"
+      ],
+      "outcomes": [
+        "Desenhar modelo de identidade federada e segredos com rotação automatizada",
+        "Implementar segmentação zero trust e políticas verificáveis como código",
+        "Conduzir exercício de recuperação de plataforma com RTO/RPO medidos e documentados"
+      ],
+      "modules": [
+        { "title": "Plataforma como produto interno", "hours": "26h", "summary": "Gold paths, autoatendimento, quotas e contratos de nível de serviço." },
+        { "title": "Identidade federada e gerenciamento de segredos", "hours": "28h", "summary": "Keycloak, OIDC, OPA, OpenBao e rotação sem downtime." },
+        { "title": "Zero trust de rede e carga de trabalho", "hours": "30h", "summary": "Cilium, mTLS, policy L7, SBOM e verificação de imagens." },
+        { "title": "Observabilidade e SLOs acionáveis", "hours": "28h", "summary": "Prometheus, Grafana, Loki, tracing e redução de ruído de alertas." },
+        { "title": "Resiliência e resposta a incidente", "hours": "26h", "summary": "Chaos engineering controlado, runbooks, post-mortem e recuperação." },
+        { "title": "Projeto final de plataforma", "hours": "22h", "summary": "Arquitetura completa validada por simulação de falha e revisão técnica." }
+      ],
+      "demo": {
+        "title": "Incidente controlado: identidade, egress e recuperação em 20 minutos",
+        "duration": "20 min",
+        "summary": "Degustação com injeção de falha de credencial, bloqueio de egress por Cilium e reconstrução declarativa do ambiente.",
+        "lab": "Ambiente kind com Keycloak, Cilium, OpenBao e Prometheus; roteiro de incidente.",
+        "repo": "https://github.com/ambientelivre/hackarandu-demo-zero-trust"
+      },
+      "access": {
+        "plans": ["B2C", "B2B", "B2G"],
+        "note": "Pré-lançamento; opção de trilha corporativa para times de plataforma e contratação pública via Kit Inex.",
+        "kitInex": true
+      },
+      "featured": false
+    }
+  ]
+}

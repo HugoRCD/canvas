@@ -1,0 +1,187 @@
+{
+  "slug": "hacking-tracks",
+  "title": "Hacking Tracks",
+  "kicker": "01 · Trilhas de Arquitetura",
+  "subtitle": "Jornadas profundas por domínio técnico, do desenho de arquitetura à operação em produção.",
+  "description": "Trilhas longas e hands-on para quem já constrói infraestrutura crítica em Software Livre. Cada trilha encadeia módulos, laboratórios e revisão de código sobre stacks reais de Open Source — sem fundamentos introdutórios, sem slides genéricos.",
+  "icon": "lucide:route",
+  "stats": [
+    { "label": "Carga por trilha", "value": "80–120h" },
+    { "label": "Ritmo", "value": "8–12 semanas" },
+    { "label": "Nível", "value": "Sênior / Arquiteto" }
+  ],
+  "items": [
+    {
+      "slug": "engenharia-de-dados-em-escala",
+      "category": "hacking-tracks",
+      "title": "Engenharia de Dados em Escala · Lakehouse & Streaming",
+      "tagline": "Kafka, Flink, Spark, Trino, Ray, Iceberg e Polaris em uma arquitetura única, do ingestão ao consumidor analítico.",
+      "description": "Projete e opere um Lakehouse transacional com streaming de baixa latência, evolução de schema, compactação, governança de tabelas e custo controlado. Laboratórios sobre particionamento, checkpointing, backpressure, CDC e consultas federadas — com foco nas decisões de arquitetura que separam um POC de um cluster em produção.",
+      "level": "Sênior / Arquiteto de Dados",
+      "duration": "120h",
+      "pace": "12 semanas · 10h/semana",
+      "format": "Laboratórios remotos + code review de arquitetura",
+      "status": "Disponível",
+      "stack": ["Apache Kafka", "Apache Flink", "Apache Spark", "Trino", "Ray", "Apache Iceberg", "Apache Polaris", "MinIO"],
+      "prerequisites": [
+        "Experiência com pipelines de dados em produção e modelagem analítica",
+        "Domínio de SQL, Python ou Scala e containers em Linux",
+        "Noções de armazenamento em objetos e orquestração"
+      ],
+      "outcomes": [
+        "Desenhar um Lakehouse Iceberg com separação de camadas e evolução de schema sem downtime",
+        "Operar streaming Kafka + Flink com semântica exactly-once e recuperação de estado",
+        "Ajustar Trino e Spark para consultas federadas com controle de custo e SLA"
+      ],
+      "modules": [
+        { "title": "Fundamentos de arquitetura Lakehouse & decisões de layout", "hours": "20h", "summary": "Formato de tabelas, metadados, particionamento, compactação e manutenção de snapshot." },
+        { "title": "Streaming com Kafka e Flink em escala", "hours": "28h", "summary": "Particionamento, consumer groups, stateful jobs, checkpointing, backpressure e reprocessamento." },
+        { "title": "Processamento distribuído com Spark e Ray", "hours": "24h", "summary": "Shuffle, skew, memória, execução adaptativa e cargas de IA distribuídas." },
+        { "title": "Consultas federadas com Trino e Polaris", "hours": "20h", "summary": "Catálogo REST, permissões, custo por query e governança de tabelas." },
+        { "title": "Projeto final: plataforma ponta a ponta + revisão de arquitetura", "hours": "28h", "summary": "Ingestão CDC, camadas bronze/prata/ouro, observabilidade e defesa técnica do desenho." }
+      ],
+      "demo": {
+        "title": "Iceberg + Kafka: schema evolution sem parar o pipeline",
+        "duration": "18 min",
+        "summary": "Aula aberta com deploy local de um job Flink que evolui o schema de uma tabela Iceberg enquanto consultas Trino continuam servindo leitura.",
+        "lab": "Cluster Docker Compose com Kafka, Flink, Trino, Polaris e MinIO; dataset de eventos sintéticos e roteiro de validação.",
+        "repo": "https://github.com/ambientelivre/hackarandu-demo-iceberg-kafka"
+      },
+      "access": {
+        "plans": ["B2C", "B2B", "B2G"],
+        "note": "Acesso individual, assentos para equipes ou turma fechada para órgão público; aula de demonstração liberada antes da matrícula.",
+        "kitInex": true
+      },
+      "featured": true
+    },
+    {
+      "slug": "cloud-native-devsecops",
+      "category": "hacking-tracks",
+      "title": "Cloud Native & DevSecOps",
+      "tagline": "Kubernetes, OKD, Cilium, Keycloak, OPA, OpenTofu e Harbor com segurança desde o desenho.",
+      "description": "Construa uma plataforma interna Open Source com provisionamento declarativo, identidade federada, políticas como código, rede zero trust e cadeia de suprimento verificável. Laboratórios de falha controlada: drift de configuração, escala de control plane, admição bloqueada por OPA e rotação de segredos com OpenBao.",
+      "level": "Sênior / SRE / DevOps",
+      "duration": "96h",
+      "pace": "10 semanas · 10h/semana",
+      "format": "Laboratórios remotos + simulação de incidentes",
+      "status": "Disponível",
+      "stack": ["Kubernetes", "OKD", "Rancher", "Cilium", "Istio", "Keycloak", "OPA", "Harbor", "OpenTofu", "Helm", "OpenBao", "GitLab"],
+      "prerequisites": [
+        "Administração de Linux, redes TCP/IP e containers em produção",
+        "Experiência com CI/CD e infraestrutura como código",
+        "Familiaridade com YAML, Git e princípios de segurança"
+      ],
+      "outcomes": [
+        "Desenhar plataforma Kubernetes multi-tenant com política de admição e identidade federada",
+        "Implementar zero trust de rede com Cilium e mTLS com Istio sem quebrar latência",
+        "Automatizar supply chain com Harbor, assinatura de imagens e GitOps com OpenTofu"
+      ],
+      "modules": [
+        { "title": "Plataforma declarativa com OpenTofu, Helm e GitOps", "hours": "18h", "summary": "Módulos reutilizáveis, drift detection e promoção de ambientes." },
+        { "title": "Kubernetes / OKD em produção: control plane e multitenancy", "hours": "22h", "summary": "Quotas, admission controllers, upgrades sem downtime e capacidade." },
+        { "title": "Identidade, segredos e políticas como código", "hours": "20h", "summary": "Keycloak, OpenBao, OPA/Gatekeeper e RBAC de menor privilégio." },
+        { "title": "Rede e malha: Cilium, Istio e zero trust", "hours": "18h", "summary": "NetworkPolicy L3–L7, mTLS, políticas de egress e diagnóstico de latência." },
+        { "title": "Supply chain e resposta a incidente", "hours": "18h", "summary": "Harbor, scan de imagens, SBOM, auditoria e exercício de falha guiado." }
+      ],
+      "demo": {
+        "title": "Gatekeeper + Cilium: bloqueando privilégio e egress em tempo real",
+        "duration": "16 min",
+        "summary": "Aula aberta aplicando uma política OPA que recusa pods privileged e uma NetworkPolicy Cilium que restringe egress ao banco de dados.",
+        "lab": "Cluster kind com Gatekeeper, Cilium e Harbor local; manifestos de teste e comandos de verificação.",
+        "repo": "https://github.com/ambientelivre/hackarandu-demo-devsecops"
+      },
+      "access": {
+        "plans": ["B2C", "B2B", "B2G"],
+        "note": "Compra individual, assinatura corporativa por assentos ou turma dedicada com Kit Inex para o setor público.",
+        "kitInex": true
+      },
+      "featured": true
+    },
+    {
+      "slug": "ia-mlops-on-premise",
+      "category": "hacking-tracks",
+      "title": "IA & MLOps On-Premise",
+      "tagline": "LLMs Open Source locais, MLflow, BentoML, vLLM e OpenSearch sem dependência de nuvem proprietária.",
+      "description": "Leve modelos de linguagem e modelos clássicos para infraestrutura própria com soberania de dados, governo de versões e custo previsível. Quantização, inferência servida, avaliação contínua, RAG sobre documentos institucionais e deploy seguro em ambiente isolado.",
+      "level": "Sênior / Especialista em IA",
+      "duration": "88h",
+      "pace": "9 semanas · 10h/semana",
+      "format": "Laboratórios remotos + avaliação de modelo",
+      "status": "Em Breve",
+      "stack": ["vLLM", "Ollama", "MLflow", "BentoML", "OpenSearch", "Apache Jena", "Solr", "Python", "Kubernetes"],
+      "prerequisites": [
+        "Python em nível sênior e experiência com treino ou inferência de modelos",
+        "Noções de aceleração por GPU e containers",
+        "Experiência com APIs e pipelines de dados"
+      ],
+      "outcomes": [
+        "Servir LLMs Open Source locais com vLLM, controle de memória e orçamento de tokens",
+        "Versionar dataset, modelo e prompts com MLflow e rastrear regressions",
+        "Construir RAG institucional com OpenSearch e avaliação automatizada de respostas"
+      ],
+      "modules": [
+        { "title": "Modelos Open Source locais: seleção, quantização e hardware", "hours": "18h", "summary": "Escolha de modelo, GGUF/AWQ, VRAM, latência e throughput." },
+        { "title": "Serving de inferência com vLLM e BentoML", "hours": "20h", "summary": "Batching contínuo, filas, timeouts, autenticação e escala." },
+        { "title": "MLflow: experimentos, registry e linhagem", "hours": "16h", "summary": "Rastreabilidade de datasets, métricas, assinatura e promoção de modelo." },
+        { "title": "RAG com OpenSearch, Solr e Apache Jena", "hours": "18h", "summary": "Indexação híbrida, chunking, grafo de conhecimento e citações." },
+        { "title": "Deploy seguro, avaliação e projeto final", "hours": "16h", "summary": "Isolamento de rede, guardrails, testes de regressão e defesa da arquitetura." }
+      ],
+      "demo": {
+        "title": "LLM local em produção: vLLM + RAG com OpenSearch em 20 minutos",
+        "duration": "20 min",
+        "summary": "Degustação com subida de modelo Open Source quantizado, indexação de corpus documental e medição de latência sob carga.",
+        "lab": "Compose com vLLM, OpenSearch e MLflow; dataset de documentos públicos e script de benchmark.",
+        "repo": "https://github.com/ambientelivre/hackarandu-demo-mlops"
+      },
+      "access": {
+        "plans": ["B2C", "B2B", "B2G"],
+        "note": "Pré-lançamento: cadastre interesse para receber a aula de demonstração e priorizar a próxima turma.",
+        "kitInex": true
+      },
+      "featured": false
+    },
+    {
+      "slug": "armazenamento-distribuido-governanca",
+      "category": "hacking-tracks",
+      "title": "Armazenamento Distribuído & Governança de Dados",
+      "tagline": "Ceph, MinIO, Apache Ozone, OpenMetadata, Atlas e Ranger para dados críticos com lineage e LGPD.",
+      "description": "Projete persistência distribuída tolerante a falha e camada de governança verificável: replicação, erasure coding, recuperação de cluster, catálogo ativo, data lineage e políticas de acesso por atributo. Casos aplicados a infraestrutura pública e corporativa com requisitos de retenção e auditoria.",
+      "level": "Sênior / Arquiteto de Infraestrutura",
+      "duration": "80h",
+      "pace": "8 semanas · 10h/semana",
+      "format": "Laboratórios remotos + exercício de recuperação de desastre",
+      "status": "Em Breve",
+      "stack": ["Ceph", "MinIO", "Apache Ozone", "OpenMetadata", "Apache Atlas", "Apache Ranger", "PostgreSQL"],
+      "prerequisites": [
+        "Administração de Linux, discos, redes e dimensionamento de storage",
+        "Experiência com bancos de dados ou lakehouse em produção",
+        "Noções de políticas de segurança e conformidade (LGPD)"
+      ],
+      "outcomes": [
+        "Dimensionar e recuperar cluster Ceph/MinIO com erasure coding e política de retenção",
+        "Implantar catálogo com OpenMetadata e lineage automatizada sobre pipelines existentes",
+        "Aplicar policies de acesso e mascaramento com Apache Ranger e trilha de auditoria"
+      ],
+      "modules": [
+        { "title": "Fundamentos de storage distribuído e durabilidade", "hours": "16h", "summary": "Replicação, erasure coding, CRUSH, quórum e dimensionamento." },
+        { "title": "Ceph e MinIO em operação", "hours": "22h", "summary": "Deploy, rebalanceamento, degradação de discos e upgrade sem perda." },
+        { "title": "Apache Ozone e camada de objetos para analítica", "hours": "14h", "summary": "Escalabilidade de metadados e integração com Spark/Trino." },
+        { "title": "OpenMetadata, Atlas e data lineage", "hours": "16h", "summary": "Catálogo, contratos de dados, classificação de sensibilidade." },
+        { "title": "Ranger, LGPD e exercício de recuperação", "hours": "12h", "summary": "Políticas ABAC, mascaramento, auditoria e simulação de falha." }
+      ],
+      "demo": {
+        "title": "Ceph sob falha de disco + mascaramento com Ranger",
+        "duration": "15 min",
+        "summary": "Degustação com remoção simulada de OSD, reconstrução do cluster e aplicação de política de mascaramento em coluna sensível.",
+        "lab": "Ambiente containerizado com Ceph, MinIO, OpenMetadata e Ranger; guia de injeção de falha.",
+        "repo": "https://github.com/ambientelivre/hackarandu-demo-storage"
+      },
+      "access": {
+        "plans": ["B2B", "B2G"],
+        "note": "Foco em equipes de infraestrutura e órgãos públicos; turmas fechadas com Kit Inex.",
+        "kitInex": true
+      },
+      "featured": false
+    }
+  ]
+}

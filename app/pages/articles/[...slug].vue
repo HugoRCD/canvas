@@ -1,20 +1,19 @@
 <script lang="ts" setup>
 import type { Collections } from '@nuxt/content'
-import { withLeadingSlash, joinURL } from 'ufo'
+import { withLeadingSlash } from 'ufo'
 
 const route = useRoute()
 const { locale, t, localeProperties } = useI18n()
 
-const slug = computed(() => Array.isArray(route.params.slug) ? route.params.slug as string[] : [route.params.slug as string])
-const path = computed(() => withLeadingSlash(joinURL(locale.value, 'articles', ...slug.value)))
-const collection = computed(() => `articles_${locale.value}` as keyof Collections)
+const path = computed(() => withLeadingSlash(route.path))
+const collection = computed(() => `articles_${locale.value.replace('-', '_')}` as keyof Collections)
 
-const { data: page } = await useAsyncData(path.value, async () =>
-  await queryCollection(collection.value).path(path.value).first() as Collections['articles_en'] | Collections['articles_fr'],
+const { data: page } = await useAsyncData(() => path.value, async () =>
+  await queryCollection(collection.value).path(path.value).first() as Collections['articles_en'] | Collections['articles_fr'] | Collections['articles_pt_br'],
 )
 
 if (!page.value)
-  throw createError({ statusCode: 404, statusMessage: 'Page not found' })
+  throw createError({ statusCode: 404, statusMessage: t('global.page_not_found') })
 
 const { copy } = useClipboard()
 

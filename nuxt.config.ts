@@ -28,7 +28,7 @@ export default defineNuxtConfig({
 
   site: {
     url: 'https://canvas.hrcd.fr',
-    defaultLocale: 'en',
+    defaultLocale: 'pt-br',
     indexable: true,
   },
 
@@ -78,7 +78,7 @@ export default defineNuxtConfig({
     prerender: {
       autoSubfolderIndex: false,
       crawlLinks: true,
-      routes: ['/en', '/fr'],
+      routes: ['/', '/en', '/fr'],
     },
   },
 
@@ -98,14 +98,11 @@ export default defineNuxtConfig({
     locales: [
       { code: 'en', name: 'English', language: 'en-US' },
       { code: 'fr', name: 'French', language: 'fr-FR' },
+      { code: 'pt-br', name: 'Português (Brasil)', language: 'pt-BR' },
     ],
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'i18n_redirected',
-      redirectOn: 'root',
-    },
-    strategy: 'prefix',
-    defaultLocale: 'en',
+    detectBrowserLanguage: false,
+    strategy: 'prefix_except_default',
+    defaultLocale: 'pt-br',
   },
 
   icon: {

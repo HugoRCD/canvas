@@ -5,17 +5,17 @@ const searchedTags = ref<string[]>([])
 const searchedTitle = ref('')
 const showSearch = ref(false)
 
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 
 const { data: articles } = await useAsyncData('articles-' + locale.value, async () => {
-  const collection = ('articles_' + locale.value) as keyof Collections
-  return await queryCollection(collection).all() as Collections['articles_en'][] | Collections['articles_fr'][]
+  const collection = ('articles_' + locale.value.replace('-', '_')) as keyof Collections
+  return await queryCollection(collection).all() as Collections['articles_en'][] | Collections['articles_fr'][] | Collections['articles_pt_br'][]
 }, {
   watch: [locale],
 })
 
 if (!articles.value)
-  throw createError({ statusCode: 404, statusMessage: 'Page not found' })
+  throw createError({ statusCode: 404, statusMessage: t('global.page_not_found') })
 
 const tags = computed(() =>
   Array.from(new Set(articles.value?.flatMap(article => article.tags))),

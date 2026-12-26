@@ -1,0 +1,100 @@
+{
+  "slug": "hacking-camp",
+  "title": "Hacking Camp",
+  "kicker": "03 · Imersões Aplicadas",
+  "subtitle": "Semanas intensivas inspiradas em cenários reais de produção — com entrega, não com exercícios isolados.",
+  "description": "Imersões hands-on de alta densidade construídas a partir de casos concretos de engenharia e operação, incluindo o case validado de 412 horas em Engenharia de Dados Open Source no TJRN (~90% de conclusão). Cada camp parte de um problema, impõe restrições reais de ambiente e termina com uma arquitetura defendida e operável.",
+  "icon": "lucide:flame",
+  "stats": [
+    { "label": "Carga por imersão", "value": "36–48h" },
+    { "label": "Ritmo", "value": "1–2 semanas intensivas" },
+    { "label": "Case de referência", "value": "TJRN · 412h" }
+  ],
+  "items": [
+    {
+      "slug": "data-engineering-camp-tjrn",
+      "category": "hacking-camp",
+      "title": "Data Engineering Camp · Case TJRN",
+      "tagline": "Arquitetura de dados Open Source inspirada no projeto de 412h no TJRN, com ~90% de conclusão validada.",
+      "description": "Imersão de duas semanas sobre o desenho de uma plataforma de dados para o setor público: ingestão de sistemas legados, padronização, camadas analíticas, catálogo, governança e operação com equipe enxuta. Os laboratórios reproduzem restrições reais de ambiente on-premise, orçamento e auditoria — a partir da experiência da Ambiente Livre no Tribunal de Justiça do Rio Grande do Norte.",
+      "level": "Sênior / Time de Engenharia de Dados",
+      "duration": "48h",
+      "pace": "2 semanas · 24h/semana",
+      "format": "Imersão em laboratório + entrega de arquitetura + defesa técnica",
+      "status": "Disponível",
+      "stack": ["Apache Spark", "Apache Kafka", "Apache Iceberg", "Trino", "PostgreSQL", "Apache Superset", "OpenMetadata", "MinIO", "Apache Airflow"],
+      "prerequisites": [
+        "Experiência prática com ETL/ELT e SQL analítico",
+        "Familiaridade com Linux, Docker e versionamento",
+        "Para turmas B2G: equipe indicada pela área de TI ou dados"
+      ],
+      "outcomes": [
+        "Entregar um desenho de plataforma de dados Open Source adaptado para ambiente on-premise restrito",
+        "Estruturar ingestão de fontes heterogêneas com rastreabilidade e qualidade verificável",
+        "Apresentar plano de adoção, operação e transferência de conhecimento para a equipe"
+      ],
+      "modules": [
+        { "title": "Diagnóstico do cenário e restrições de produção", "hours": "8h", "summary": "Inventário de fontes, SLAs, requisitos de auditoria e limites de infraestrutura." },
+        { "title": "Ingestão, orquestração e camadas analíticas", "hours": "14h", "summary": "Airflow, Spark, Iceberg e PostgreSQL com qualidade e idempotência." },
+        { "title": "Consumo, catálogo e governança", "hours": "12h", "summary": "Trino, Superset, OpenMetadata e lineage ponta a ponta." },
+        { "title": "Operação, custo e transferência para o time", "hours": "8h", "summary": "Observabilidade, runbooks, backups e plano de autonomia." },
+        { "title": "Defesa final da arquitetura", "hours": "6h", "summary": "Apresentação técnica com restrições impostas e revisão por instrutores sêniores." }
+      ],
+      "demo": {
+        "title": "Do legado ao Iceberg: pipeline completo em 15 minutos",
+        "duration": "15 min",
+        "summary": "Aula aberta reproduzindo ingestão de fonte relacional, padronização em camadas e publicação de dataset com lineage.",
+        "lab": "Compose com PostgreSQL, Airflow, Spark, Iceberg, MinIO e OpenMetadata; dataset sintético de órgão público.",
+        "repo": "https://github.com/ambientelivre/hackarandu-demo-camp-tjrn"
+      },
+      "access": {
+        "plans": ["B2B", "B2G"],
+        "note": "Turmas fechadas para órgãos públicos e equipes corporativas; aquisição via Kit Inex (Lei nº 14.133/2021).",
+        "kitInex": true
+      },
+      "featured": true
+    },
+    {
+      "slug": "mlops-llms-locais-camp",
+      "category": "hacking-camp",
+      "title": "MLOps & LLMs Locais Camp",
+      "tagline": "Uma semana para colocar modelo Open Source local em produção com rastreabilidade e deploy seguro.",
+      "description": "Imersão centrada na entrega de um serviço de IA on-premise: seleção e quantização de modelo, servidor de inferência, índice documental, avaliação de qualidade, autenticação e limites de rede. O cenário é o de uma instituição que não pode enviar dados sensíveis a APIs externas.",
+      "level": "Sênior / Engenheiro de IA ou Plataforma",
+      "duration": "36h",
+      "pace": "1 semana · 36h",
+      "format": "Laboratório intensivo + serviço entregue e testado",
+      "status": "Em Breve",
+      "stack": ["vLLM", "MLflow", "BentoML", "OpenSearch", "Keycloak", "Kubernetes", "Grafana"],
+      "prerequisites": [
+        "Python sólido e experiência com APIs de inferência",
+        "Familiaridade com containers e noções de GPU",
+        "Compreensão de requisitos de privacidade e dados sensíveis"
+      ],
+      "outcomes": [
+        "Publicar modelo local com autenticação OIDC, limite de carga e telemetria",
+        "Construir pipeline RAG com avaliação de respostas e citações verificáveis",
+        "Documentar deploy seguro em rede isolada com plano de rollback"
+      ],
+      "modules": [
+        { "title": "Modelo local: seleção, quantização e benchmark", "hours": "8h", "summary": "Escolha de checkpoint, VRAM, latência p95 e custo por requisição." },
+        { "title": "Serving e RAG com rastreabilidade", "hours": "12h", "summary": "vLLM, BentoML, OpenSearch e MLflow." },
+        { "title": "Deploy seguro e observabilidade", "hours": "10h", "summary": "Keycloak, NetworkPolicy, auditoria de prompts e Grafana." },
+        { "title": "Avaliação final sob carga", "hours": "6h", "summary": "Teste de regressão, limites de segurança e entrega documentada." }
+      ],
+      "demo": {
+        "title": "Modelo local + OIDC: do container ao primeiro request auditado",
+        "duration": "14 min",
+        "summary": "Degustação com subida de LLM Open Source, autenticação via Keycloak e registro de métricas e auditoria.",
+        "lab": "Compose com vLLM, Keycloak, OpenSearch e Grafana; corpus de documentos públicos.",
+        "repo": "https://github.com/ambientelivre/hackarandu-demo-camp-llm"
+      },
+      "access": {
+        "plans": ["B2C", "B2B", "B2G"],
+        "note": "Pré-lançamento: manifeste interesse para receber a aula demo e ser avisado da abertura da turma.",
+        "kitInex": true
+      },
+      "featured": false
+    }
+  ]
+}

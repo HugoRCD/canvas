@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ContentEnCollectionItem, ContentFrCollectionItem } from '@nuxt/content'
+import type { Collections } from '@nuxt/content'
 
 useScriptPlausibleAnalytics({
   domain: 'canvas.hrcd.fr',
@@ -9,26 +9,30 @@ useScriptPlausibleAnalytics({
 })
 
 const { page, isWriting } = defineProps<{
-  page: ContentEnCollectionItem | ContentFrCollectionItem
+  page: Collections['content_en'] | Collections['content_fr'] | Collections['content_pt_br']
   isWriting: boolean
 }>()
 
 const route = useRoute()
+const { t } = useI18n()
 const { link, seo, profile } = useAppConfig()
 
+const siteTitle = computed(() => t('global.seo_title'))
+const siteDescription = computed(() => t('global.app_description'))
+
 const pageSEO = computed(() => ({
-  title: isWriting ? page?.title : page?.title || seo.title,
-  description: isWriting ? page?.description : page?.description || seo.description,
+  title: isWriting ? page?.title : page?.title || siteTitle.value,
+  description: isWriting ? page?.description : page?.description || siteDescription.value,
 }))
 
 const getTitleTemplate = (title: string | undefined) => {
-  if (route.path === '/') return title || `${seo.title}`
+  if (['/', '/en', '/fr'].includes(route.path)) return title || `${siteTitle.value}`
   if (isWriting) return title
-  return `${title} | ${seo.title}`
+  return `${title} | ${siteTitle.value}`
 }
 
 useSeoMeta({
-  ogSiteName: seo.title,
+  ogSiteName: siteTitle.value,
   ogTitle: pageSEO.value.title,
   ogDescription: pageSEO.value.description,
   ogType: isWriting ? 'article' : 'website',

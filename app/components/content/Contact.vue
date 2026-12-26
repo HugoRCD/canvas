@@ -15,13 +15,13 @@ const state = ref({
   subject: '',
 })
 
-const schema = z.object({
-  email: z.string().email('Invalid email'),
-  message: z.string().min(10, 'Message is too short'),
-  subject: z.string().min(5, 'Subject is too short'),
-  fullname: z.string().min(3, 'Name is too short'),
-})
-type Schema = z.output<typeof schema>
+const schema = computed(() => z.object({
+  email: z.string().email(t('contact.validation.email_invalid')),
+  message: z.string().min(10, t('contact.validation.message_short')),
+  subject: z.string().min(5, t('contact.validation.subject_short')),
+  fullname: z.string().min(3, t('contact.validation.name_short')),
+}))
+type Schema = z.output<ReturnType<typeof schema>>
 
 const loading = ref(false)
 
@@ -71,7 +71,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         @submit="onSubmit"
       >
         <UFormField
-          label="Fullname"
+          :label="$t('contact.fullname')"
           name="fullname"
           required
         >
@@ -80,12 +80,12 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
             type="text"
             autocomplete="name"
             class="w-full"
-            placeholder="John Doe"
+            :placeholder="$t('contact.fullname_placeholder')"
           />
         </UFormField>
 
         <UFormField
-          label="Email"
+          :label="$t('contact.email')"
           name="email"
           required
         >
@@ -98,19 +98,19 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         </UFormField>
 
         <UFormField
-          label="Phone"
+          :label="$t('contact.phone')"
           name="phone"
         >
           <UInput
             v-model="state.phone"
             autocomplete="tel"
             class="w-full"
-            placeholder="123-456-7890"
+            :placeholder="$t('contact.phone_placeholder')"
           />
         </UFormField>
 
         <UFormField
-          label="Subject"
+          :label="$t('contact.subject')"
           name="subject"
           required
         >
@@ -122,7 +122,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         </UFormField>
 
         <UFormField
-          label="Message"
+          :label="$t('contact.message')"
           name="message"
           required
         >
@@ -131,7 +131,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
             autoresize
             class="w-full"
             :rows="4"
-            placeholder="Lets work together!"
+            :placeholder="$t('contact.message_placeholder')"
           />
         </UFormField>
         <div class="flex justify-center">

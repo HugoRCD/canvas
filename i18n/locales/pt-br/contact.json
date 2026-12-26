@@ -1,0 +1,29 @@
+{
+  "title": "Fale comigo",
+  "description": "Vamos conversar sobre suas ideias, projetos ou qualquer outra coisa",
+  "fullname": "Nome completo",
+  "fullname_placeholder": "João Silva",
+  "email": "E-mail",
+  "phone": "Telefone",
+  "phone_placeholder": "(11) 99999-9999",
+  "subject": "Assunto da sua mensagem",
+  "message": "Mensagem",
+  "message_placeholder": "Vamos trabalhar juntos!",
+  "submit": "Enviar",
+  "disabled": "Você precisa configurar sua chave de API do Resend",
+  "success": "Sua mensagem foi enviada com sucesso",
+  "error": "Ops, ocorreu um erro ao enviar sua mensagem :(",
+  "budget": "Orçamento",
+  "validation": {
+    "email_invalid": "E-mail inválido",
+    "message_short": "A mensagem é muito curta",
+    "subject_short": "O assunto é muito curto",
+    "name_short": "O nome é muito curto"
+  },
+  "subject_types": {
+    "project": "Falar sobre um projeto",
+    "bug": "Relatar um bug",
+    "question": "Fazer uma pergunta",
+    "other": "Outro"
+  }
+}

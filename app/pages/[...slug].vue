@@ -1,20 +1,19 @@
 <script setup lang="ts">
 import type { Collections } from '@nuxt/content'
-import { withLeadingSlash, joinURL } from 'ufo'
+import { withLeadingSlash } from 'ufo'
 
 const route = useRoute()
 const { locale, localeProperties, t } = useI18n()
 
-const slug = computed(() => Array.isArray(route.params.slug) ? route.params.slug as string[] : [route.params.slug as string])
-const path = computed(() => withLeadingSlash(joinURL(locale.value, ...slug.value)))
-const collection = computed(() => `content_${locale.value}` as keyof Collections)
+const path = computed(() => withLeadingSlash(route.path))
+const collection = computed(() => `content_${locale.value.replace('-', '_')}` as keyof Collections)
 
-const { data: page } = await useAsyncData(path.value, async () =>
-  await queryCollection(collection.value).path(path.value).first() as Collections['content_en'] | Collections['content_fr'],
+const { data: page } = await useAsyncData(() => path.value, async () =>
+  await queryCollection(collection.value).path(path.value).first() as Collections['content_en'] | Collections['content_fr'] | Collections['content_pt_br'],
 )
 
 if (!page.value)
-  throw createError({ statusCode: 404, statusMessage: 'Page not found' })
+  throw createError({ statusCode: 404, statusMessage: t('global.page_not_found') })
 
 const { profile } = useAppConfig()
 

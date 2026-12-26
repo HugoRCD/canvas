@@ -1,0 +1,17 @@
+{
+  "title": "Artigos",
+  "description": "Uma coleção dos meus artigos",
+  "empty": "Ainda não há artigos, volte em breve!",
+  "not_found": "Nenhum artigo encontrado",
+  "not_found_description": "Não encontramos o artigo que você procura.",
+  "back_link": "Voltar para os artigos",
+  "readingTime": "min de leitura",
+  "share": "Compartilhar artigo",
+  "copy_link": "Copiar link",
+  "article_image_alt": "Imagem do artigo {title}",
+  "search_article": "Buscar artigo",
+  "blog": "Blog",
+  "unknown_author": "Autor desconhecido",
+  "show_search": "Buscar",
+  "hide_search": "Ocultar busca"
+}

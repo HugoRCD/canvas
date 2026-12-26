@@ -6,8 +6,10 @@ defineProps({
   },
 })
 
+const localePath = useLocalePath()
+
 function handleError() {
-  clearError({ redirect: '/' })
+  clearError({ redirect: localePath('/') })
 }
 
 function goBack() {
@@ -26,20 +28,20 @@ function goBack() {
         {{ error.message }}
       </h1>
       <p class="mt-6 text-base leading-7 text-neutral-600">
-        Sorry, we couldn’t find the page you’re looking for.
+        {{ $t("global.error_not_found") }}
       </p>
       <div class="mt-10 flex items-center justify-center gap-x-6">
         <NuxtLink
           class="bg-accent hover:bg-accent-hover cursor-pointer rounded-md px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm"
           @click="handleError"
         >
-          Go back home
+          {{ $t("global.back_to_home") }}
         </NuxtLink>
         <button
           class="bg-accent hover:bg-accent-hover cursor-pointer rounded-md px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm"
           @click="goBack"
         >
-          Go back
+          {{ $t("global.go_back") }}
         </button>
       </div>
     </div>

@@ -1,0 +1,53 @@
+{
+  "title": "FAQ",
+  "subtitle": "Perguntas que costumam me fazer",
+  "faqQuestions": [
+    {
+      "title": "Serviços",
+      "questions": [
+        {
+          "label": "Quais serviços você oferece?",
+          "content": "Ofereço uma variedade de serviços, incluindo design web, desenvolvimento web, branding e fotografia. Também posso ajudar com SEO e marketing em redes sociais."
+        },
+        {
+          "label": "Você pode me ensinar a criar um site?",
+          "content": "No momento não ofereço cursos, mas posso recomendar recursos e dicas para ajudar você a aproveitar ao máximo seu aprendizado."
+        }
+      ]
+    },
+    {
+      "title": "Preços",
+      "questions": [
+        {
+          "label": "Quanto custa um projeto?",
+          "content": "O custo de um projeto depende de muitos fatores, como tamanho, funcionalidades, tempo de desenvolvimento etc. O valor inicial dos meus serviços web começa em 2.000 €, com média entre 3.000 € e 10.000 €. Para outros serviços de design ou consultoria, costumo cobrar 450 € por dia."
+        },
+        {
+          "label": "Como funciona o pagamento de um projeto?",
+          "content": "Solicito um sinal de 40% antes de iniciar o projeto e os 60% restantes após a entrega. Aceito pagamentos por transferência bancária, PayPal etc."
+        },
+        {
+          "label": "Quanto tempo leva um projeto?",
+          "content": "É difícil dar uma estimativa exata, pois cada projeto é diferente, mas a maioria dos meus trabalhos anteriores levou entre 2 semanas e 2 meses."
+        },
+        {
+          "label": "Você oferece descontos?",
+          "content": "Ofereço um desconto de 15% para estudantes e organizações sem fins lucrativos."
+        }
+      ]
+    },
+    {
+      "title": "Pessoal",
+      "questions": [
+        {
+          "label": "O que você mais gosta nesse trabalho?",
+          "content": "Adoro aprender coisas novas e poder criar praticamente qualquer coisa do zero, produzindo algo bonito que as pessoas usarão e apreciarão."
+        },
+        {
+          "label": "Hobbies fora do trabalho?",
+          "content": "Amo o que faço, então costumo passar bastante tempo em projetos pessoais, fotografia etc. Também sou grande fã de esportes: frequento a academia e recentemente comecei a escalar!"
+        }
+      ]
+    }
+  ]
+}

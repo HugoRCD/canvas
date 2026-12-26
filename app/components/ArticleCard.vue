@@ -28,10 +28,10 @@ defineProps({
     <div class="overflow-hidden rounded-md border border-white/10 shadow-md shadow-zinc-950/50 transition-colors duration-200 hover:border-white/20">
       <NuxtImg
         width="1536"
-        :alt="`${title} article image`"
+        :alt="$t('writing.article_image_alt', { title })"
         class="h-64 w-full object-cover transition-transform duration-200 hover:scale-105"
         :src="image"
-        :aria-label="`${title} article image`"
+        :aria-label="$t('writing.article_image_alt', { title })"
       />
     </div>
     <div class="flex flex-col">

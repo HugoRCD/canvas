@@ -1,0 +1,95 @@
+{
+  "slug": "hacking-f1",
+  "title": "Hacking F1",
+  "kicker": "04 · Cursos Ultra Rápidos",
+  "subtitle": "Módulos curtos e cirúrgicos para resolver um gargalo específico em produção hoje.",
+  "description": "Formatos de 4 a 8 horas, sem teoria introdutória: um problema concreto, diagnóstico ao vivo, ajuste aplicado e validação com carga. Para o profissional sênior que precisa de uma resposta técnica objetiva sem abrir uma trilha de 100 horas.",
+  "icon": "lucide:zap",
+  "stats": [
+    { "label": "Carga por módulo", "value": "4–8h" },
+    { "label": "Ritmo", "value": "Meio dia a 1 dia" },
+    { "label": "Formato", "value": "Diagnóstico + laboratório" }
+  ],
+  "items": [
+    {
+      "slug": "postgres-clickhouse-tuning",
+      "category": "hacking-f1",
+      "title": "Tuning Rápido · PostgreSQL & ClickHouse",
+      "tagline": "Encontre o gargalo real de query, índice e memória e aplique a correção em uma sessão.",
+      "description": "Módulo cirúrgico para lentidão em produção: leitura de planos de execução, estatísticas, índices parciais, particionamento, VACUUM e autovacuum no PostgreSQL; ordenação, chaves de primária, granularidade e compressão no ClickHouse. Termina com um checklist de diagnóstico reutilizável no seu ambiente.",
+      "level": "Sênior / DBA / Engenheiro de Dados",
+      "duration": "6h",
+      "pace": "1 dia · 6h",
+      "format": "Diagnóstico ao vivo + laboratório com carga sintética",
+      "status": "Em Breve",
+      "stack": ["PostgreSQL", "ClickHouse", "pg_stat_statements", "EXPLAIN ANALYZE", "Grafana"],
+      "prerequisites": [
+        "Experiência operando PostgreSQL ou ClickHouse em produção",
+        "Domínio de SQL e noções de índices e armazenamento"
+      ],
+      "outcomes": [
+        "Interpretar planos de execução e identificar custo real de seq scans, joins e ordenações",
+        "Ajustar índices, estatísticas e autovacuum sem bloquear escrita",
+        "Dimensionar ordenação, particionamento e compressão no ClickHouse por padrão de consulta"
+      ],
+      "modules": [
+        { "title": "Diagnóstico de PostgreSQL sob carga", "hours": "2h", "summary": "pg_stat_statements, EXPLAIN (BUFFERS, ANALYZE), índices e autovacuum." },
+        { "title": "ClickHouse: chave de ordenação e partições", "hours": "2h", "summary": "Merge tree, cardinality, compressão e custo por query." },
+        { "title": "Correção aplicada + checklist de produção", "hours": "2h", "summary": "Aplicação guiada com validação de antes/depois e plano de monitoramento." }
+      ],
+      "demo": {
+        "title": "De 12s para 180ms: lendo um plano de execução sem achismo",
+        "duration": "10 min",
+        "summary": "Aula aberta com query real sintética, identificação de gargalo e ajuste de índice medido com EXPLAIN ANALYZE.",
+        "lab": "Docker Compose com PostgreSQL e ClickHouse, dataset de 5M linhas e script de reprodução.",
+        "repo": "https://github.com/ambientelivre/hackarandu-demo-f1-tuning"
+      },
+      "access": {
+        "plans": ["B2C", "B2B", "B2G"],
+        "note": "Pré-lançamento: avise-me para receber a aula demo e acesso prioritário à primeira turma.",
+        "kitInex": false
+      },
+      "featured": false
+    },
+    {
+      "slug": "observabilidade-containers",
+      "category": "hacking-f1",
+      "title": "Observabilidade & Containers em Produção",
+      "tagline": "Dashboards, logs e alertas que apontam causa — com sinais úteis em vez de ruído.",
+      "description": "Módulo prático para times que já têm Prometheus, Grafana e Loki mas ainda perdem tempo em incidente. Configuração de métricas RED/USE, correlação de logs e traces, redução de alertas falsos e definição de SLOs acionáveis para serviços em Kubernetes.",
+      "level": "Sênior / SRE / DevOps",
+      "duration": "4h",
+      "pace": "Meio dia · 4h",
+      "format": "Laboratório de incidente + calibração de alertas",
+      "status": "Em Breve",
+      "stack": ["Prometheus", "Grafana", "Loki", "Tempo", "Kubernetes", "OpenTelemetry"],
+      "prerequisites": [
+        "Serviços containerizados rodando em Kubernetes ou Docker",
+        "Familiaridade com métricas e logs estruturados"
+      ],
+      "outcomes": [
+        "Instrumentar serviço com OpenTelemetry e correlacionar trace, log e métrica por request_id",
+        "Definir SLO e budget de erro com alerta de burn rate em vez de limiar estático",
+        "Reduzir ruído de alertas com Labels, Recording Rules e agrupamento no Alertmanager"
+      ],
+      "modules": [
+        { "title": "Sinais essenciais e instrumentação OpenTelemetry", "hours": "1h30", "summary": "Métricas RED/USE, traces e logs correlacionados." },
+        { "title": "SLO, burn rate e Alertmanager", "hours": "1h30", "summary": "Do sintoma ao alerta acionável, sem fadiga de plantão." },
+        { "title": "Exercício de incidente e calibração", "hours": "1h", "summary": "Injeção de latência, diagnóstico guiado e ajuste de dashboards." }
+      ],
+      "demo": {
+        "title": "Do alerta à causa em 8 minutos com trace + log + métrica",
+        "duration": "8 min",
+        "summary": "Aula aberta com latência injetada em microsserviço e navegação correlacionada entre Grafana, Tempo e Loki.",
+        "lab": "Compose com Prometheus, Grafana, Loki, Tempo e serviço de exemplo instrumentado.",
+        "repo": "https://github.com/ambientelivre/hackarandu-demo-f1-observability"
+      },
+      "access": {
+        "plans": ["B2C", "B2B", "B2G"],
+        "note": "Pré-lançamento; disponível também como sessão fechada para equipes de SRE via B2B ou Kit Inex.",
+        "kitInex": true
+      },
+      "featured": false
+    }
+  ]
+}

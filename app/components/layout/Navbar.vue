@@ -23,12 +23,12 @@ const localePath = useLocalePath()
       >
         <nav class="z-10 flex h-[50px] justify-around gap-2 p-1 transition-all duration-300 ease-in-out sm:h-[45px] sm:hover:gap-4">
           <NuxtLink
-            v-for="item in navigation"
+            v-for="(item, key) in navigation"
             :id="item.name.toLowerCase()"
             :key="item.name"
-            :aria-label="item.name + ' navigation link'"
+            :aria-label="$t('navigation.' + key)"
             :class="[
-              localePath(item.to) === route.path
+              localePath(item.to) === route.path || (item.to !== '/' && route.path.startsWith(`${localePath(item.to)}/`))
                 ? 'border border-white/5 bg-zinc-900/10 text-white/75 shadow-2xl shadow-white/50 backdrop-blur-3xl text-shadow-sm'
                 : 'text-muted',
             ]"
